@@ -1,0 +1,98 @@
+/* GrammarFix - Floating Button Styles */
+
+#grammarfix-btn {
+  position: absolute;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: #4f46e5;
+  color: #fff;
+  border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4), 0 2px 4px rgba(0, 0, 0, 0.15);
+  user-select: none;
+  pointer-events: all;
+  transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  opacity: 0;
+  transform: translateY(4px) scale(0.95);
+  white-space: nowrap;
+}
+
+#grammarfix-btn.grammarfix-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#grammarfix-btn.grammarfix-hidden {
+  opacity: 0;
+  transform: translateY(4px) scale(0.95);
+  pointer-events: none;
+}
+
+#grammarfix-btn:hover {
+  background: #4338ca;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.5), 0 2px 6px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px) scale(1.02);
+}
+
+#grammarfix-btn:active {
+  transform: scale(0.97);
+}
+
+/* Loading state */
+#grammarfix-btn.grammarfix-loading {
+  background: #6366f1;
+  cursor: wait;
+  pointer-events: none;
+}
+
+#grammarfix-btn.grammarfix-loading .grammarfix-icon {
+  display: none;
+}
+
+#grammarfix-btn.grammarfix-loading::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: grammarfix-spin 0.6s linear infinite;
+}
+
+/* Success state */
+#grammarfix-btn.grammarfix-success {
+  background: #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Error state */
+#grammarfix-btn.grammarfix-error {
+  background: #ef4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  max-width: 220px;
+  font-size: 11px;
+}
+
+#grammarfix-btn.grammarfix-error .grammarfix-label {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Spinner animation */
+@keyframes grammarfix-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Icon */
+.grammarfix-icon {
+  font-size: 14px;
+  line-height: 1;
+}

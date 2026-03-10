@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrammarFix Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">✓</span>
+        <span class="logo-text">GrammarFix</span>
+      </div>
+      <p class="tagline">AI grammar fixer — powered by Groq</p>
+    </header>
+
+    <main>
+      <section class="section">
+        <label for="apiKey" class="label">
+          Groq API Key
+          <a href="https://console.groq.com/keys" target="_blank" class="link">Get free key →</a>
+        </label>
+        <div class="input-group">
+          <input
+            type="password"
+            id="apiKey"
+            class="input"
+            placeholder="gsk_..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="toggleVisibility" class="btn-icon" aria-label="Toggle visibility" title="Show/hide key">
+            👁
+          </button>
+        </div>
+        <div id="status" class="status"></div>
+        <button id="saveBtn" class="btn-primary">Save API Key</button>
+      </section>
+
+      <section class="section shortcut-section">
+        <h3 class="section-title">How to use</h3>
+        <ul class="how-to">
+          <li>
+            <kbd>Select text</kbd> in any text field → click the <strong>Fix ✓</strong> button
+          </li>
+          <li>
+            Press <kbd>Alt</kbd>+<kbd>G</kbd> to fix grammar instantly
+          </li>
+          <li>
+            Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo any fix
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <p class="info">
+          Uses <strong>Groq</strong> + <code>llama-3.1-8b-instant</code> — blazing fast, free tier available.
+          Your API key is stored securely in the browser and never sent anywhere except Groq.
+        </p>
+      </section>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
